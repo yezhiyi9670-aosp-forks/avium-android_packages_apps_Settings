@@ -87,7 +87,7 @@ public final class BatterySettingsMigrateCheckerTest {
 
     @Test
     public void onReceive_invalidScheduledLevel_resetScheduledValue() {
-        final int invalidScheduledLevel = 5;
+        final int invalidScheduledLevel = BatterySaverScheduleRadioButtonsController.TRIGGER_LEVEL_MIN - 1;
         setScheduledLevel(invalidScheduledLevel);
 
         mBatterySettingsMigrateChecker.onReceive(mContext, BOOT_COMPLETED_INTENT);

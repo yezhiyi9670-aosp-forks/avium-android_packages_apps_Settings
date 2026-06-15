@@ -41,7 +41,8 @@ import com.android.settingslib.fuelgauge.BatterySaverUtils;
 public class BatterySaverScheduleRadioButtonsController {
     private static final String TAG = "BatterySaverScheduleRadioButtonsController";
 
-    public static final int TRIGGER_LEVEL_MIN = 20;
+    public static final int TRIGGER_LEVEL_MIN = 5;
+    public static final int TRIGGER_LEVEL_DEFAULT = 20;
 
     private Context mContext;
     private BatterySaverScheduleSeekBarController mSeekBarController;
@@ -65,7 +66,7 @@ public class BatterySaverScheduleRadioButtonsController {
             case KEY_NO_SCHEDULE:
                 break;
             case KEY_PERCENTAGE:
-                triggerLevel = TRIGGER_LEVEL_MIN;
+                triggerLevel = TRIGGER_LEVEL_DEFAULT;
                 confirmationExtras.putBoolean(BatterySaverUtils.EXTRA_CONFIRM_TEXT_ONLY, true);
                 confirmationExtras.putInt(
                         BatterySaverUtils.EXTRA_POWER_SAVE_MODE_TRIGGER,
