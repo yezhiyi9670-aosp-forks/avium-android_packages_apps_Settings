@@ -27,12 +27,14 @@ import com.android.settings.accessibility.TextReadingPreferenceFragment.EntryPoi
 import com.android.settings.accessibility.TextReadingPreferenceFragmentForSetupWizard
 import com.android.settings.accessibility.shared.ui.FeedbackButtonPreference
 import com.android.settings.core.PreferenceScreenMixin
+import com.android.settings.display.DensityPreference
 import com.android.settings.flags.Flags
 import com.android.settings.utils.makeLaunchIntent
 import com.android.settingslib.metadata.PreferenceCategory
 import com.android.settingslib.metadata.PreferenceMetadata
 import com.android.settingslib.metadata.ProvidePreferenceScreen
 import com.android.settingslib.metadata.preferenceHierarchy
+import com.android.settingslib.preference.PreferenceBinding
 import kotlinx.coroutines.CoroutineScope
 
 abstract class BaseTextReadingScreen : PreferenceScreenMixin {
@@ -74,6 +76,7 @@ abstract class BaseTextReadingScreen : PreferenceScreenMixin {
                 {
                     +fontSizePreference
                     +displaySizePreference
+                    +SmallestWidthPreference()
                 }
             +PreferenceCategory(key = "text_style", title = R.string.category_title_text_style) += {
                 +BoldTextPreference(context, entryPoint)
@@ -185,5 +188,20 @@ open class TextReadingScreenFromNotification : BaseTextReadingScreen() {
 
     companion object {
         const val KEY = "text_reading_options_in_outline_text_notification"
+    }
+}
+
+/** Preference metadata for the density (smallest width) edit preference. */
+private class SmallestWidthPreference : PreferenceMetadata, PreferenceBinding {
+    override val key: String
+        get() = KEY
+
+    override val title: Int
+        get() = R.string.developer_smallest_width
+
+    override fun createWidget(context: Context) = DensityPreference(context, null)
+
+    companion object {
+        const val KEY = "density"
     }
 }
