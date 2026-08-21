@@ -90,11 +90,11 @@ public class ReduceBrightColorsPreferenceController
         // Successor to this feature is Even Dimmer
         // found in display/EvenDimmerPreferenceController
         // Only allow RBC if even dimmer is not possible on this device
-        if (Flags.evenDimmer() && mContext.getResources().getBoolean(
-                com.android.internal.R.bool.config_evenDimmerEnabled)) {
-            return UNSUPPORTED_ON_DEVICE;
-        }
-
+        // if (Flags.evenDimmer() && mContext.getResources().getBoolean(
+        //         com.android.internal.R.bool.config_evenDimmerEnabled)) {
+        //     return UNSUPPORTED_ON_DEVICE;
+        // }
+        // EvenDimmer is no longer conflciting with Extra Dim.
 
         return ColorDisplayManager.isReduceBrightColorsAvailable(mContext) ? AVAILABLE
                 : UNSUPPORTED_ON_DEVICE;
