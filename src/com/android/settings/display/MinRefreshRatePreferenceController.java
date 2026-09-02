@@ -85,10 +85,16 @@ public class MinRefreshRatePreferenceController extends BasePreferenceController
     @Override
     public void updateState(Preference preference) {
         final float currentValue = Settings.System.getFloat(mContext.getContentResolver(),
-                MIN_REFRESH_RATE, 60.00f);
-        int index = mListPreference.findIndexOfValue(
-                String.format(Locale.US, "%.02f", currentValue));
-        if (index < 0) index = 0;
+                MIN_REFRESH_RATE, 0.00f);
+        int index = 0;
+        // Show the minimum one above the actual set value
+        for (int i = mValues.size() - 1; i >= 0; i--) {
+            float value = Float.valueOf(mValues.get(i));
+            if (value >= currentValue) {
+                index = i;
+                break;
+            }
+        }
         mListPreference.setValueIndex(index);
         mListPreference.setSummary(mListPreference.getEntries()[index]);
     }

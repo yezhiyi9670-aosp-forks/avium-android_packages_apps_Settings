@@ -117,9 +117,15 @@ public class PeakRefreshRateListPreferenceController extends BasePreferenceContr
     public void updateState(Preference preference) {
         final float currentValue = Settings.System.getFloat(mContext.getContentResolver(),
                 Settings.System.PEAK_REFRESH_RATE, getDefaultPeakRefreshRate());
-        int index = mListPreference.findIndexOfValue(
-                String.format(Locale.US, "%.02f", currentValue));
-        if (index < 0) index = 0;
+        int index = 0;
+        // Show the maximum one below the actual set value
+        for (int i = 0; i < mValues.size(); i++) {
+            float value = Float.valueOf(mValues.get(i));
+            if (value <= currentValue) {
+                index = i;
+                break;
+            }
+        }
         mListPreference.setValueIndex(index);
         mListPreference.setSummary(mListPreference.getEntries()[index]);
     }
